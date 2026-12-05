@@ -1,0 +1,1243 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+* { /* Aplica márgenes a cada etiqueta */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+footer {
+    display: flex;
+    width: 100%;
+    background-color: #401306;
+    margin-top: auto;
+}
+
+/* INICIO Barra de Navegacion */
+.navbar {
+	position: sticky;
+	top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box; /* Evita que el padding sobrepase el 100% del ancho */
+    z-index: 1000; /* Asegura que la barra quede por encima de todo el contenido */
+    background-color: #903504;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 20px;
+}
+
+.nav-sec {
+    display: flex;
+    gap: 10px;
+    flex-grow: 1;
+    justify-content: center;
+    margin: 0 10px;
+}
+
+.btn-nav {
+    background-color: #903504;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 15px;
+    font-weight: bold;
+    font-size: 13px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.btn-nav:hover {
+    background-color: #b24305;
+}
+
+.logo {
+    width: 50px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carrito-contenedor {
+    position: relative;
+    width: 50px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carrito-contador {
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    background-color: #fab214;
+    color: #903504;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #903504;
+    line-height: 1;
+    pointer-events: none;
+}
+/* FIN Barra de Navegacion */
+
+/* INICIO Banner */
+.banner-principal {
+    position: relative;
+    background-color: #4a1301; 
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+.banner-foto {
+    width: 100%;
+    height: 100%;
+    position: absolute; /* Para que ocupe todo el fondo*/
+    top: 0;
+    left: 0;
+}
+
+.banner-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Hace que la imagen llene todo el cuadro sin deformarse */
+    opacity: 0.6;
+}
+/* FIN Banner Carrusel */
+
+/* INICIO ´Productos */
+.presentacion-productos {
+    background-color: #FFFFFF;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.presentacion-productos h2 {
+    color: #1a0803;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.productos-malla {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    margin: 0 auto 25px auto;
+}
+
+.producto-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 200px;
+}
+
+.producto-imagen {
+    width: 180px;
+    height: 180px;
+    margin-bottom: 10px;
+    display: flex;
+}
+
+.producto-text {
+    font-size: 14px;
+    color: #1a0803;
+    margin-top: 2px;
+}
+
+.cantidad {
+    border: 2px solid red;
+	border-color: #903504;
+	border-top-color: #903504;
+    padding: 5px 15px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+/* Botón 'Ver más productos' */
+.btn-productos {
+    background-color: #903504;
+    color: #ffffff;
+    border: none;
+    padding: 10px 25px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+.btn-productos:hover {
+    background-color: #b24305;
+}
+
+.btn-compra {
+    background-color: #903504;
+    color: #ffffff;
+    border: none;
+    padding: 15px 50px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+.btn-compra:hover {
+    background-color: #b24305;
+}
+
+/* FIN ´Productos Destacados */
+
+/* INICIO Preguntas frecuentes */
+.pregunta-seccion {
+    background-color: #ffffff;
+    padding: 40px 20px 60px 20px;
+}
+
+.pregunta-seccion h2 {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1a0803;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.pregunta-lista {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pregunta-item {
+    background-color: #fdfaf5; /* Fondo crema suave para facilitar lectura */
+    border: 1px solid #e6d5b8;
+    border-left: 4px solid #e3a92b; /* Acento dorado de la marca */
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.pregunta-titulo {
+    list-style: none; /* Oculta la flecha por defecto en la mayoría de navegadores */
+    cursor: pointer;
+    padding: 16px 20px;
+    font-weight: bold;
+    font-size: 15px;
+    color: #1a0803;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    transition: background-color 0.2s ease;
+}
+
+/* Oculta el marcador ::marker en WebKit/Safari */
+.pregunta-titulo::-webkit-details-marker {
+    display: none;
+}
+
+/* Ícono "+" a la derecha que gira al abrir */
+.pregunta-titulo::after {
+    content: "+";
+    font-size: 20px;
+    font-weight: normal;
+    color: #903504;
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+}
+
+.pregunta-item[open] .pregunta-titulo {
+    background-color: #f7efe0;
+    border-bottom: 1px solid #e6d5b8;
+}
+
+.pregunta-item[open] .pregunta-titulo::after {
+    transform: rotate(45deg); /* Convierte el "+" en "x" al desplegarse */
+}
+
+.pregunta-text {
+    margin: 0;
+    padding: 16px 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #2b140b;
+    text-align: left;
+}
+/* FIN Preguntas Frecuentes */
+
+/* INICIO Nosotros_Principal */
+.nosotros-seccion {
+    background-color: #FFFFFF;
+    padding: 30px 20px 60px 20px;
+    text-align: center;
+}
+
+.nosotros-seccion h2 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1a0803;
+    margin-bottom: 30px;
+}
+/* Imagen de fondo sobre nosotros en el main*/
+.sobreNosotros {
+    position: relative;
+    background-color: #4a1301; 
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.sobreNosotros-foto {
+    width: 100%;
+    height: 100%;
+    position: absolute; /* Para que ocupe todo el fondo*/
+    top: 0;
+    left: 0;
+}
+
+.sobreNosotros img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Hace que la imagen llene todo el cuadro sin deformarse */
+    opacity: 0.6;
+}
+
+.sobreNosotros-superpuesto {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;  
+  gap: 15px;             /* Controla la separación espacio entre el texto y el botón */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;            /* Evita que el texto toque los bordes de la imagen */
+  text-align: center;
+}
+
+.sobreNosotros-textoEncima {
+  color: white;
+  font-size: 20px;
+  margin: 0;            
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); 
+}
+
+.sobreNosotros-boton {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #4a1301; 
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.sobreNosotros-boton:hover {
+  background-color: #b24305;
+}
+
+/* Contenedor de 2 columnas */
+.nosotros-contenedor {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.nosotros-imagen {
+    width: 300px;
+    height: 200px;
+    background-color: #4a1301;
+}
+
+.nosotros-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Hace que la imagen llene todo el cuadro sin deformarse */
+}
+
+/* Caja de texto derecha */
+.nosotros-text {
+    flex: 1;
+    font-size: 22px;
+    text-align: left;
+    color: #000000;
+    padding-top: 10px;
+}
+
+.nosotros-text h3 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.nosotros-text-box p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cccccc;
+}
+/* FIN Nosotros_Principal */
+
+/* INICIO Nosotros_Pagina */
+.nosotros-seccion {
+    background-color: #ffffff;
+    padding: 45px 20px 65px 20px;
+}
+
+/* Caja destacada de Misión con café fuerte y resalte amarillo */
+.mision-caja {
+    background-color: #401306; /* Café oscuro de fondo */
+    border: 2px solid #e3a92b; /* Borde amarillo de resalte */
+    border-top: 6px solid #e3a92b;
+    border-radius: 10px;
+    padding: 32px 38px;
+    max-width: 820px;
+    margin: 0 auto 45px auto;
+    text-align: center;
+    box-shadow: 0 8px 22px rgba(64, 19, 6, 0.18);
+}
+
+.mision-caja h2 {
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: #e3a92b; /* Amarillo de resalte */
+    margin-bottom: 14px;
+}
+
+.mision-caja p {
+    font-size: 17px;
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.nosotros-titulo-principal {
+    font-size: 22px;
+    font-weight: 700;
+    color: #401306;
+    text-align: center;
+    margin-bottom: 35px;
+    position: relative;
+}
+
+.nosotros-lista {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+}
+
+/* Fila en zig-zag */
+.nosotros-fila {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.nosotros-imagen {
+    flex: 0 0 320px;
+    height: 220px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #401306;
+    box-shadow: 0 6px 18px rgba(64, 19, 6, 0.15);
+}
+
+.nosotros-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.nosotros-sello {
+    flex: 0 0 140px;
+    height: 140px;
+    border-radius: 50%; /* Círculo blanco igual que tus íconos de contacto */
+    overflow: hidden;
+    background-color: #ffffff;
+    border: 3px solid #e3a92b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+}
+
+.nosotros-sello img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.nosotros-texto {
+    flex: 1;
+    text-align: left;
+}
+
+/* Etiquetas con fondo café fuerte y texto amarillo */
+.nosotros-etiqueta {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #401306;
+    padding: 6px 12px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+.nosotros-texto p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #2b140b;
+    margin: 0;
+}
+
+/* Texto blanco dentro de la tarjeta café oscura */
+.cruelty-bloque .nosotros-texto p {
+    color: #000000;
+}
+
+/* Responsivo para celulares y tablets */
+@media (max-width: 768px) {
+    .nosotros-fila,
+    .nosotros-fila.invertida {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .nosotros-imagen {
+        flex: none;
+        width: 100%;
+        max-width: 360px;
+        height: 210px;
+    }
+
+    .nosotros-sello {
+        flex: none;
+        width: 130px;
+        height: 130px;
+    }
+
+    .nosotros-texto {
+        text-align: left;
+    }
+}
+/* FIN Nosotros_Pagina */
+
+/* INICIO Nosotros */
+.nosotros-seccion {
+    background-color: #ffffff;
+    padding: 45px 20px 65px 20px;
+}
+
+/* Caja destacada de Misión */
+.mision-caja {
+    background-color: #fdfaf5;
+    border: 1px solid #e6d5b8;
+    border-top: 4px solid #e3a92b;
+    border-radius: 8px;
+    padding: 28px 35px;
+    max-width: 820px;
+    margin: 0 auto 45px auto;
+    text-align: center;
+}
+
+.mision-caja h2 {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #903504;
+    margin-bottom: 12px;
+}
+
+.mision-caja p {
+    font-size: 17px;
+    font-weight: 600;
+    color: #1a0803;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.nosotros-titulo-principal {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a0803;
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.nosotros-lista {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+/* Fila en zig-zag */
+.nosotros-fila {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.nosotros-fila.invertida {
+    flex-direction: row-reverse;
+}
+
+.nosotros-imagen {
+    flex: 0 0 320px;
+    height: 220px;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #fdfaf5;
+    border: 1px solid #e6d5b8;
+    box-shadow: 0 6px 18px rgba(64, 19, 6, 0.08);
+}
+
+.nosotros-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Bloque final con estilo de tarjeta crema */
+.cruelty-bloque {
+    background-color: #fdfaf5;
+    border: 1px solid #e6d5b8;
+    border-radius: 10px;
+    padding: 24px 28px;
+}
+
+.nosotros-sello {
+    flex: 0 0 150px;
+    height: 150px;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #ffffff;
+    border: 1px solid #e6d5b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nosotros-sello img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.nosotros-texto {
+    flex: 1;
+    text-align: left;
+}
+
+.nosotros-etiqueta {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #903504;
+    background-color: #f7efe0;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.nosotros-texto p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #2b140b;
+    margin: 0;
+}
+
+/* Responsivo para celulares y tablets */
+@media (max-width: 768px) {
+    .nosotros-fila,
+    .nosotros-fila.invertida {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .nosotros-imagen {
+        flex: none;
+        width: 100%;
+        max-width: 360px;
+        height: 210px;
+    }
+
+    .nosotros-sello {
+        flex: none;
+        width: 130px;
+        height: 130px;
+    }
+
+    .nosotros-texto {
+        text-align: left;
+    }
+}
+/* FIN Nosotros */
+
+/* INICIO Medios de contacto */
+.medios-contacto-seccion {
+    background-color: #ffffff;
+    padding: 45px 20px 65px 20px;
+}
+
+.medios-contacto-seccion h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #401306;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.medios-contacto-seccion h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: #e3a92b;
+    margin: 10px auto 0 auto;
+    border-radius: 2px;
+}
+
+.medios-contacto-contenedor {
+    display: flex;
+    align-items: stretch;
+    gap: 32px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* Caja izquierda (Mapa / Imagen) */
+.medios-contacto-mapa {
+    flex: 1;
+    min-height: 250px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #e3a92b;
+    box-shadow: 0 8px 20px rgba(64, 19, 6, 0.12);
+    background-color: #fdfaf5;
+}
+
+.medios-contacto-mapa img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Tarjeta derecha (Café fuerte + resalte amarillo) */
+.medios-contacto-tarjeta {
+    flex: 1.1;
+    border: 2px solid #e3a92b;
+    border-radius: 10px;
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    box-shadow: 0 8px 20px rgba(64, 19, 6, 0.16);
+}
+
+.medios-contacto-fila {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    text-align: left;
+}
+
+.medios-contacto-icono {
+    width: 38px;
+    height: 38px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.medios-contacto-icono img {
+    width: 58%;
+    height: 58%;
+    object-fit: contain;
+}
+
+.medios-contacto-dato {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.medios-contacto-etiqueta {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #e3a92b;
+}
+
+.medios-contacto-dato a,
+.medios-contacto-dato p {
+    font-size: 15px;
+    font-weight: 500;
+    color: #401306;
+    text-decoration: none;
+    line-height: 1.45;
+    margin: 0;
+}
+
+.medios-contacto-dato a:hover {
+    color: #e3a92b;
+    text-decoration: underline;
+}
+
+.medios-contacto-subtitulo {
+    max-width: 680px;
+    margin: -18px auto 35px auto;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: #2b140b;
+    text-align: center;
+}
+
+/* Responsivo para celulares */
+@media (max-width: 768px) {
+    .medios-contacto-contenedor {
+        flex-direction: column;
+    }
+
+    .medios-contacto-mapa {
+        height: 220px;
+    }
+
+    .medios-contacto-tarjeta {
+        padding: 22px;
+    }
+}
+/* FIN Medios de contacto */
+
+/* INICIO pie de pagina */
+footer {
+    display: flex;
+    width: 100%;
+    background-color: #401306;
+}
+
+.piePagina {
+    width: 33.33%;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+
+.piePagina-links h3 {
+    color: #e3a92b;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: center;
+    
+}
+
+.piePagina-links h4 {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.piePagina-links ul {
+    list-style: none;
+    text-align: center;
+}
+
+.piePagina-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.8;
+    
+    list-style: none;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.piePagina-texto {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+    
+    margin: 0;
+    padding: 0;
+}
+
+/* Sección de Redes Sociales */
+.social-seccion {
+    text-align: center;
+}
+
+.social-seccion h3 {
+    color: #e3a92b;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.icono-circulo {
+    width: 50px;
+    height: 50px;
+    background-color: #FFFFFF; 
+    border-radius: 40%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.icono-circulo img {
+    width: 60%; 
+    height: 60%;
+    object-fit: contain; /* Mantiene la proporción sin deformar la imagen */
+}
+
+/* Información de contacto */
+.contacto-info {
+    text-align: left;
+    color: #ffffff;
+}
+
+.contacto-info h3 {
+    font-size: 16px;
+    font-weight: bold;
+    color: #e3a92b;
+    margin-bottom: 16px;
+}
+
+.contacto-fila {
+    display: flex;
+    align-items: flex-start; /* Alinea el ícono arriba del bloque de texto */
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.iconos-contacto {
+    width: 34px;
+    height: 34px;
+    background-color: #ffffff; /* Resalta los íconos negros sobre fondo oscuro */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0; /* Evita que el ícono se haga pequeño */
+    overflow: hidden;
+    margin-top: 2px;
+}
+
+.iconos-contacto img {
+    width: 60%;
+    height: 60%;
+    object-fit: contain;
+}
+
+.contacto-texto {
+    display: flex;
+    flex-direction: column;
+}
+
+.contacto-info h4 {
+    font-size: 12px;
+    font-weight: bold;
+    color: #e3a92b;
+    margin: 0 0 4px 0;
+    letter-spacing: 2px;
+}
+
+.contacto-info p {
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 1.4;
+    margin: 0;
+    letter-spacing: 0.3px;
+}
+
+.contacto-info a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.contacto-info a:hover {
+    text-decoration: underline;
+}
+/* FIN pie de pagina */
+
+/* CARRITO */
+.contenedor-principal {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* --- COLUMNA IZQUIERDA --- */
+.lista-productos {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.tarjeta-producto {
+    display: flex;
+    align-items: center;
+    border: 2px solid #903504;
+    padding: 11px;
+    border-radius: 15px;  
+}
+
+.imagen-placeholder {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.imagen-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.info-producto {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+    gap: 10px;
+}
+
+.info-producto h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #000000;
+}
+
+.control-cantidad {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.cantidad {
+    border: 2px solid red;
+	border-color: #903504;
+	border-top-color: #903504;
+    padding: 5px 15px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 2px;
+} 
+
+/* --- COLUMNA DERECHA --- */
+.panel-resumen {
+    flex: 1;
+    background-color: #903504;
+    color: #ffffff;
+    padding: 30px 35px;
+    min-height: 430px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 15px;  
+}
+
+.panel-resumen h2 {
+    color: #fab214;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.desglose-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.linea-divisoria {
+    border: none;
+    border-top: 3px dashed #ffffff;
+    margin: 25px 0;
+    width: 75%;
+}
+
+.total-contenedor {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: auto;
+}
+
+.acciones-resumen {
+    display: flex;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.btn-volver, .btn-confirmar {
+    flex: 1;
+    padding: 10px 15px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: opacity 0.2s;
+}
+
+.btn-volver {
+    background-color: #ffffff;
+    color: #903504;
+}
+
+.btn-confirmar {
+    background-color: #fab214;
+    color: #903504;
+}
+
+.btn-volver:hover, .btn-confirmar:hover {
+    opacity: 0.9;
+}
+
+/* Responsivo para celulares */
+@media (max-width: 768px) {
+    .contenedor-principal {
+        flex-direction: column;
+    }
+    .lista-productos, .panel-resumen {
+        width: 100%;
+    }
+}
+
+/*FIN  */
+
+/* Inicio ADMIN */
+/* Estilos para la sección Historial / Estadísticas */
+.panel-historial {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.contenedor-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px 40px;
+}
+
+.tarjeta-estadistica {
+    border: 3px solid #381404;
+    border-radius: 14px;
+    background-color: #ffffff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjeta-encabezado {
+    background-color: #381404;
+    color: #e5b73b;
+    text-align: center;
+    padding: 12px 15px;
+}
+
+.tarjeta-encabezado h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.tarjeta-cuerpo {
+    padding: 25px 20px;
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #381404;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.tarjeta-cuerpo p {
+    margin: 0;
+}
+
+/* Tarjeta inferior que ocupa todo el ancho */
+.tarjeta-ancha {
+    grid-column: 1 / -1;
+}
+
+.tarjeta-ancha .tarjeta-cuerpo {
+    min-height: 130px;
+}
+/* FIN ADMIN*/

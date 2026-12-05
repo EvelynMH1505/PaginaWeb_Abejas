@@ -1,0 +1,134 @@
+<!-- MARTINEZ HERNADEZ EVELYN 
+			5NM52
+		PROYECTO 2ER PARCIAL-->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="proyecto.css" />
+    <title> PROYECTO 2ERPARCIAL </title>
+</head>
+<body>
+	<!-- Barra de navegacion --->
+	<nav class="navbar">
+		<div class="logo-box">
+            <a href="index.html"> <img src="./Imagenes/Logo2_DonAbeja.png" alt="Don Abeja" class="logo"> </a>
+        </div>
+		<div class="nav-sec">
+			<a href="index.html" class="btn-nav">INICIO</a>
+            <a href="PRODUCTOS_MIELABEJA.html" class="btn-nav">PRODUCTOS</a>
+            <a href="NOSOTROS_MIELABEJA.html" class="btn-nav">NOSOTROS</a>
+            <a href="CONTACTO_MIELABEJA.html" class="btn-nav">CONTACTO</a>
+		</div> 
+		<div class="logo-box carrito-contenedor">
+            <img src="./Imagenes/carretilla.png" alt="carro" class="logo">
+            <span id="contador-carrito" class="carrito-contador">0</span>
+        </div>
+	</nav>
+	
+	<br>
+	
+	<section>
+		<main class="contenedor-principal">
+			<!-- Columna Izquierda: Lista de productos seleccionados -->
+			<section class="lista-productos" id="contenedor-tarjetas">
+				<!-- Las tarjetas se generan dinámicamente con JavaScript -->
+			</section>
+
+			<!-- Columna Derecha: Cuadro de Suma y Compra -->
+			<aside class="panel-resumen">
+				<h2>Suma y Compra</h2>
+				
+				<div class="desglose-lista" id="desglose-compra">
+					<!-- Las líneas de cálculo se generan dinámicamente -->
+				</div>
+
+				<hr class="linea-divisoria">
+
+				<div class="total-contenedor">
+					<p>Costo Total: <span id="costo-total">$0 MXN</span></p>
+				</div>
+
+				<div class="acciones-resumen">
+					<button class="btn-volver" onclick="window.history.back()">Seguir comprando</button>
+					<button class="btn-confirmar" onclick="finalizarPedido()">Confirmar pedido</button>
+				</div>
+			</aside>
+		</main>
+	</section> <br>
+	
+	<footer id="contacto">
+		<!-- Bloque Izquierdo -->
+		<div class="piePagina">
+			<div class="piePagina-links">
+				<h3>MAPA DEL SITIO</h3><br>
+				<ul class="piePagina-texto">
+					<li><a href="index.html#producto">Productos Destacados</a></li>
+					<li><a href="index.html#tipos_productos">Tipos de Productos</a></li>
+					<li><a href="index.html#preguntas">Preguntas Frecuentes</a></li>
+					<li><a href="index.html#sobre_nosotros">Sobre Nosotros</a></li>
+				</ul>
+			</div>
+		</div>
+		
+		<!-- Bloque central -->
+		<div class="piePagina">
+			<!-- Redes Sociales -->
+			<div class="social-seccion">
+				<h3>NUESTRAS REDES SOCIALES</h3><br>
+				<div class="social-icons">
+					<span class="icono-circulo">
+						<a href="https://es-la.facebook.com/"> <img src="./Imagenes/icono_facebook.png"> </a>
+					</span>
+					<span class="icono-circulo">
+						<a href="https://x.com/"> <img src="./Imagenes/icono_X.avif"> </a>
+					</span>
+					<span class="icono-circulo">
+						<a href="https://www.instagram.com/"> <img src="./Imagenes/icono_Instagram.png"> </a>
+					</span>
+				</div>
+			</div>
+		</div>
+
+		<!-- Bloque Derecho -->
+		<div class="piePagina">
+		  <!-- Información de Contacto -->
+		  <div class="contacto-info">
+			<h3>CONTACTO</h3>
+
+			<div class="contacto-fila">
+			  <span class="iconos-contacto">
+				<img src="./Imagenes/telefonoNegro.png" alt="Teléfono">
+			  </span>
+			  <div class="contacto-texto">
+				<h4>TELEFONO:</h4>
+				<p><a href="tel:5566443662">5566443662</a></p>
+			  </div>
+			</div>
+
+			<div class="contacto-fila">
+			  <span class="iconos-contacto">
+				<img src="./Imagenes/correoNegro.png" alt="Correo electrónico">
+			  </span>
+			  <div class="contacto-texto">
+				<h4>CORREO ELECTRONICO:</h4>
+				<p><a href="https://mail.google.com/mail/?view=cm&fs=1&to=mielDonAbeja@gmail.com">mielDonAbeja@gmail.com</a></p>
+			  </div>
+			</div>
+
+			<div class="contacto-fila">
+			  <span class="iconos-contacto">
+				<img src="./Imagenes/ubicacionNegro.png" alt="Ubicación">
+			  </span>
+			  <div class="contacto-texto">
+				<h4>UBICACIÓN:</h4>
+				<p>Av Rafael Sanzio 150, Camichines Vallarta, 45020 Zapopan, Jalisco</p>
+			  </div>
+			</div>
+		  </div>
+		</div>
+	</footer>
+	<script src="carrito.js"></script>
+</body>
+</html>

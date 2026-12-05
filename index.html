@@ -1,0 +1,247 @@
+<!-- MARTINEZ HERNADEZ EVELYN 
+			5NM52
+		PROYECTO 2ER PARCIAL-->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="proyecto.css" />
+    <title> PROYECTO 2ERPARCIAL </title>
+</head>
+<body>
+	<!-- Banner o Carrusel Principal -->
+    <section class="banner-principal">
+        <div class="banner-foto">
+            <img src="./Imagenes/apicultura.jpg">
+        </div>
+    </section>
+    
+    <!-- Barra de navegacion --->
+	<nav class="navbar">
+		<div class="logo-box">
+            <a href="index.html"> <img src="./Imagenes/Logo2_DonAbeja.png" alt="Don Abeja" class="logo"> </a>
+        </div>
+		<div class="nav-sec">
+			<a href="index.html" class="btn-nav">INICIO</a>
+            <a href="PRODUCTOS_MIELABEJA.html" class="btn-nav">PRODUCTOS</a>
+            <a href="NOSOTROS_MIELABEJA.html" class="btn-nav">NOSOTROS</a>
+            <a href="CONTACTO_MIELABEJA.html" class="btn-nav">CONTACTO</a>
+		</div> 
+		<div class="logo-box carrito-contenedor">
+            <a href="COMPRA_MIELABEJA.html">
+                <img src="./Imagenes/carretilla.png" alt="carro" class="logo">
+                <span id="contador-carrito" class="carrito-contador">0</span>
+            </a>
+        </div>
+	</nav>
+	
+	<!-- Seccion "PRODUCTOS DESTACADOS" --->
+	<section class="presentacion-productos" id="producto">
+        <h2>Productos Destacados</h2>
+        <!-- Fila dos productos-->
+        <div class="productos-malla">
+            <!-- Producto 1 -->
+            <div class="producto-card">
+                <div class="producto-imagen">
+					<img src="./Imagenes/producto1.png">
+                </div>
+                <p class="producto-text"><i>Frasco de miel de 500 ml</i></p>
+                <p class="producto-text">$125 MXN</p><br>
+                <button class="btn-productos" id="boton0" onclick="seleccionar(0)">Añadir</button>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="producto-card">
+                <div class="producto-imagen">
+					<img src="./Imagenes/producto2.png">
+                </div>
+                <p class="producto-text"><i>Frasco de miel de 1 Litro</i></p>
+                <p class="producto-text">$190 MXN</p><br>
+                <button class="btn-productos" id="boton1" onclick="seleccionar(1)">Añadir</button>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="producto-card">
+                <div class="producto-imagen">
+					<img src="./Imagenes/producto4.png">
+                </div>
+                <p class="producto-text"><i>Balsamo para labios a base de miel</i></p>
+                <p class="producto-text">$45 MXN</p><br>
+                <button class="btn-productos" id="boton2" onclick="seleccionar(2)">Añadir</button>
+            </div>
+
+            <!-- Producto 4 -->
+            <div class="producto-card">
+                <div class="producto-imagen">
+					<img src="./Imagenes/producto3.png">
+                </div>
+                <p class="producto-text"><i>Frasco de miel de 355 ml</i></p>
+                <p class="producto-text">$70 MXN</p><br>
+                <button class="btn-productos" id="boton3" onclick="seleccionar(3)">Añadir</button>
+            </div>
+            <!-- Producto 5 -->
+            <div class="producto-card">
+                <div class="producto-imagen">
+					<img src="./Imagenes/producto5.png">
+                </div>
+                <p class="producto-text"><i>Cera de abeja de 135 g</i></p>
+                <p class="producto-text">$200 MXN</p><br>
+                <button class="btn-productos" id="boton4" onclick="seleccionar(4)">Añadir</button>
+            </div>
+            <br>	
+        </div>
+        <a href="PRODUCTOS_MIELABEJA.html"> 
+			<button class="btn-productos"><b>Ver más productos</b></button>
+			</a>
+    </section>
+	
+	<!-- Seccion cinco "TIPOS PRODUCTOS" --->
+	<section class="nosotros-seccion" id="tipos_productos">
+		<h2>Tipos de productos</h2>
+		<div class="nosotros-contenedor">
+			<div class="nosotros-imagen">
+				<img src="./Imagenes/belleza.jpg">
+			</div>
+			
+			<div class="nosotros-imagen">
+				<img src="./Imagenes/consumo.jpg">
+			</div>
+		</div>
+	</section>
+	
+	<!-- Seccion "Nosotros" --->
+	<section id="sobre_nosotros">
+		<div class="sobreNosotros">
+			<div class="sobreNosotros-foto">
+				<img src="./Imagenes/produccion.jpg">
+				<div class="sobreNosotros-superpuesto">
+					<p class="sobreNosotros-textoEncima"> Empresa 100 % mexicana nacida en Jalisco en 2012, dedicada a la producción, envasado y comercialización de miel
+				pura de abeja, derivados apícolas y cosmética natural. <br>
+					</p> <br> 
+					<a href="NOSOTROS_MIELABEJA.html">
+						<button class="sobreNosotros-boton ">Conocer mas</button>
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+	
+	<!-- Seccion "PREGUNTAS FRECUENTES" --->
+	<section class="pregunta-seccion" id="preguntas">
+	   <h2>Preguntas Frecuentes</h2>
+	  <div class="pregunta-lista">
+		<details class="pregunta-item">
+		  <summary class="pregunta-titulo">¿Su miel es 100% natural y pura?</summary>
+		  <p class="pregunta-text">
+			Totalmente. Nuestra miel se cosecha directamente de nuestros apiarios en Jalisco de manera artesanal,
+			sin procesos de pasteurización extrema ni azúcares añadidos.
+		  </p>
+		</details>
+
+		<details class="pregunta-item">
+		  <summary class="pregunta-titulo">¿Qué diferencia hay entre la miel comercial de supermercado y la miel artesanal de Don Abeja?</summary>
+		  <p class="pregunta-text">
+			La miel Don Abeja es una miel cruda y de origen trazable. Conserva intactos sus antioxidantes, enzimas y
+			sabor original. Además, al consumirla apoyas la apicultura sostenible de la región y a los apicultores jaliscienses.
+		  </p>
+		</details>
+
+		<details class="pregunta-item">
+		  <summary class="pregunta-titulo">¿Los productos de cosmética natural son aptos para pieles sensibles?</summary>
+		  <p class="pregunta-text">
+			Formulamos nuestras cremas, bálsamos y jabones con ingredientes 100% naturales como cera de abeja, miel,
+			propóleo y aceites vegetales, evitando el uso de parabenos, sulfatos, siliconas o fragancias artificiales irritantes.
+		  </p>
+		</details>
+
+		<details class="pregunta-item">
+		  <summary class="pregunta-titulo">¿Venden miel a granel o frascos al mayoreo?</summary>
+		  <p class="pregunta-text">
+			Actualmente nos enfocamos en el envasado y comercialización de nuestros productos en presentaciones
+			estándar para las familias mexicanas. Por el momento no manejamos ventas a granel ni al mayoreo, pero te invitamos a conocer
+			nuestras presentaciones disponibles.
+		  </p>
+		</details>
+	  </div>
+	</section>
+	
+	<br>
+	
+	<footer id="contacto">
+		<!-- Bloque Izquierdo -->
+		<div class="piePagina">
+			<div class="piePagina-links">
+				<h3>MAPA DEL SITIO</h3><br>
+				<ul class="piePagina-texto">
+					<li><a href="index.html#producto">Productos Destacados</a></li>
+					<li><a href="index.html#tipos_productos">Tipos de Productos</a></li>
+					<li><a href="index.html#preguntas">Preguntas Frecuentes</a></li>
+					<li><a href="index.html#sobre_nosotros">Sobre Nosotros</a></li>
+				</ul>
+			</div>
+		</div>
+		
+		<!-- Bloque central -->
+		<div class="piePagina">
+			<!-- Redes Sociales -->
+			<div class="social-seccion">
+				<h3>NUESTRAS REDES SOCIALES</h3><br>
+				<div class="social-icons">
+					<span class="icono-circulo">
+						<a href="https://es-la.facebook.com/"> <img src="./Imagenes/icono_facebook.png"> </a>
+					</span>
+					<span class="icono-circulo">
+						<a href="https://x.com/"> <img src="./Imagenes/icono_X.avif"> </a>
+					</span>
+					<span class="icono-circulo">
+						<a href="https://www.instagram.com/"> <img src="./Imagenes/icono_Instagram.png"> </a>
+					</span>
+				</div>
+			</div>
+		</div>
+
+		<!-- Bloque Derecho -->
+		<div class="piePagina">
+		  <!-- Información de Contacto -->
+		  <div class="contacto-info">
+			<h3>CONTACTO</h3>
+
+			<div class="contacto-fila">
+			  <span class="iconos-contacto">
+				<img src="./Imagenes/telefonoNegro.png" alt="Teléfono">
+			  </span>
+			  <div class="contacto-texto">
+				<h4>TELEFONO:</h4>
+				<p><a href="tel:5566443662">5566443662</a></p>
+			  </div>
+			</div>
+
+			<div class="contacto-fila">
+			  <span class="iconos-contacto">
+				<img src="./Imagenes/correoNegro.png" alt="Correo electrónico">
+			  </span>
+			  <div class="contacto-texto">
+				<h4>CORREO ELECTRONICO:</h4>
+				<p><a href="https://mail.google.com/mail/?view=cm&fs=1&to=mielDonAbeja@gmail.com">mielDonAbeja@gmail.com</a></p>
+			  </div>
+			</div>
+
+			<div class="contacto-fila">
+			  <span class="iconos-contacto">
+				<img src="./Imagenes/ubicacionNegro.png" alt="Ubicación">
+			  </span>
+			  <div class="contacto-texto">
+				<h4>UBICACIÓN:</h4>
+				<p>Av Rafael Sanzio 150, Camichines Vallarta, 45020 Zapopan, Jalisco</p>
+			  </div>
+			</div>
+		  </div>
+		</div>
+	</footer>
+	
+	<script src="https://sctkzyyxuiigyanrwqfm.supabase.co/rest/v1/"></script>
+	<script src="carrito.js"></script>
+	<script src="codigo.js"></script>
+</body>
+</html>
