@@ -80,12 +80,59 @@ function actualizarResumen() {
     }
 }
 
-function finalizarPedido() {
+// [AÑADIDO] Confirma la compra guardando pedido y detalle_pedido en Supabase
+async function finalizarPedido() {
     if (carrito.length === 0) return;
-    alert("¡Pedido confirmado por " + textoTotal.textContent + "!");
-    localStorage.removeItem("carritoDonAbeja");
-    carrito = [];
-    renderizarPantalla();
+
+    const btnConfirmar = document.querySelector(".btn-confirmar");
+    const textoOriginal = btnConfirmar ? btnConfirmar.textContent : "";
+
+    if (btnConfirmar) {
+        btnConfirmar.disabled = true;
+        btnConfirmar.textContent = "Procesando...";
+    }
+
+    try {
+        if (typeof crearPedido !== "function") {
+            throw new Error("No se cargó la función crearPedido de app.js.");
+        }
+
+        // [AÑADIDO] Resuelve id_producto si algún elemento antiguo en localStorage solo tenía nombre
+        let itemsParaBD = carrito;
+        if (itemsParaBD.some((item) => !item.id_producto) && typeof cargarProductos === "function") {
+            const productosBD = await cargarProductos();
+            itemsParaBD = itemsParaBD.map((item) => {
+                if (item.id_producto) return item;
+                const encontrado = productosBD.find((p) => p.nombre === item.nombre);
+                return encontrado ? { ...item, id_producto: encontrado.id_producto } : item;
+            });
+        }
+
+        if (itemsParaBD.some((item) => !item.id_producto)) {
+            throw new Error("Falta el identificador de uno de los productos en el carrito.");
+        }
+
+        const detalles = itemsParaBD.map((item) => ({
+            id_producto: item.id_producto,
+            cantidad: Number(item.cantidad) > 0 ? Number(item.cantidad) : 1
+        }));
+
+        // [AÑADIDO] Inserta en 'pedido' y 'detalle_pedido' (actualiza las vistas de Admin automáticamente)
+        const idPedido = await crearPedido(detalles);
+
+        alert(`¡Pedido #${idPedido} confirmado por ${textoTotal.textContent}!`);
+        localStorage.removeItem("carritoDonAbeja");
+        carrito = [];
+        renderizarPantalla();
+    } catch (error) {
+        console.error("Error al confirmar el pedido:", error);
+        alert("No se pudo guardar el pedido en la base de datos: " + (error.message || "Error de conexión"));
+    } finally {
+        if (btnConfirmar) {
+            btnConfirmar.disabled = false;
+            btnConfirmar.textContent = textoOriginal;
+        }
+    }
 }
 
 // Iniciar al cargar la página (solo si estamos en la página del carrito)

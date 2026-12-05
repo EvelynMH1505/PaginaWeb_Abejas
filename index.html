@@ -39,57 +39,9 @@
 	<!-- Seccion "PRODUCTOS DESTACADOS" --->
 	<section class="presentacion-productos" id="producto">
         <h2>Productos Destacados</h2>
-        <!-- Fila dos productos-->
-        <div class="productos-malla">
-            <!-- Producto 1 -->
-            <div class="producto-card">
-                <div class="producto-imagen">
-					<img src="./Imagenes/producto1.png">
-                </div>
-                <p class="producto-text"><i>Frasco de miel de 500 ml</i></p>
-                <p class="producto-text">$125 MXN</p><br>
-                <button class="btn-productos" id="boton0" onclick="seleccionar(0)">Añadir</button>
-            </div>
-
-            <!-- Producto 2 -->
-            <div class="producto-card">
-                <div class="producto-imagen">
-					<img src="./Imagenes/producto2.png">
-                </div>
-                <p class="producto-text"><i>Frasco de miel de 1 Litro</i></p>
-                <p class="producto-text">$190 MXN</p><br>
-                <button class="btn-productos" id="boton1" onclick="seleccionar(1)">Añadir</button>
-            </div>
-
-            <!-- Producto 3 -->
-            <div class="producto-card">
-                <div class="producto-imagen">
-					<img src="./Imagenes/producto4.png">
-                </div>
-                <p class="producto-text"><i>Balsamo para labios a base de miel</i></p>
-                <p class="producto-text">$45 MXN</p><br>
-                <button class="btn-productos" id="boton2" onclick="seleccionar(2)">Añadir</button>
-            </div>
-
-            <!-- Producto 4 -->
-            <div class="producto-card">
-                <div class="producto-imagen">
-					<img src="./Imagenes/producto3.png">
-                </div>
-                <p class="producto-text"><i>Frasco de miel de 355 ml</i></p>
-                <p class="producto-text">$70 MXN</p><br>
-                <button class="btn-productos" id="boton3" onclick="seleccionar(3)">Añadir</button>
-            </div>
-            <!-- Producto 5 -->
-            <div class="producto-card">
-                <div class="producto-imagen">
-					<img src="./Imagenes/producto5.png">
-                </div>
-                <p class="producto-text"><i>Cera de abeja de 135 g</i></p>
-                <p class="producto-text">$200 MXN</p><br>
-                <button class="btn-productos" id="boton4" onclick="seleccionar(4)">Añadir</button>
-            </div>
-            <br>	
+        <!-- [AÑADIDO] Contenedor dinámico llenado desde Supabase (máximo 5 productos destacados) -->
+        <div class="productos-malla" id="malla-productos-destacados">
+            <p class="producto-text">Cargando productos...</p>
         </div>
         <a href="PRODUCTOS_MIELABEJA.html"> 
 			<button class="btn-productos"><b>Ver más productos</b></button>
@@ -240,7 +192,9 @@
 		</div>
 	</footer>
 	
-	<script src="https://sctkzyyxuiigyanrwqfm.supabase.co/rest/v1/"></script>
+	<!-- [AÑADIDO] SDK de Supabase y conexión a la BD antes de cargar los productos -->
+	<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+	<script src="app.js"></script>
 	<script src="carrito.js"></script>
 	<script src="codigo.js"></script>
 </body>

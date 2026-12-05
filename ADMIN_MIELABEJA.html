@@ -31,6 +31,8 @@
 		<div class="logo-box carrito-contenedor">
             <a href="COMPRA_MIELABEJA.html">
                 <img src="./Imagenes/carretilla.png" alt="carro" class="logo">
+                <!-- [AÑADIDO] Contador de productos en el icono del carrito -->
+                <span id="contador-carrito" class="carrito-contador">0</span>
             </a>
         </div>
 	</nav>
@@ -54,7 +56,8 @@
 					<h3>Cantidad de pedidos realizados en el mes</h3>
 				</div>
 				<div class="tarjeta-cuerpo" id="pedidos_mes_actual">
-					<p>No hay pedidos por ahora...</p>
+					<!-- [AÑADIDO] Valor inicial en 0 cuando no hay datos -->
+					<p>0</p>
 					<!-- Aquí se mostrará el dato desde JS -->
 				</div>
 			</div>
@@ -75,7 +78,8 @@
 					<h3>Cantidad de pedidos del mes anterior</h3>
 				</div>
 				<div class="tarjeta-cuerpo" id="ganancias_anio_actual_1">
-					<p>$0.00</p>
+					<!-- [AÑADIDO] Valor inicial en 0 para cantidad de pedidos cuando no hay datos -->
+					<p>0</p>
 					<!-- Aquí se mostrará el dato desde JS -->
 				</div>
 			</div>
@@ -96,7 +100,8 @@
 					<h3>Cantidad de pedidos del año hasta el momento</h3>
 				</div>
 				<div class="tarjeta-cuerpo" id="ganancias_anio_actual_2">
-					<p>$0.00</p>
+					<!-- [AÑADIDO] Valor inicial en 0 para cantidad de pedidos cuando no hay datos -->
+					<p>0</p>
 					<!-- Aquí se mostrará el dato desde JS -->
 				</div>
 			</div>
@@ -107,9 +112,8 @@
 					<h3>Productos mas vendidos</h3>
 				</div>
 				<div class="tarjeta-cuerpo" id="productos_mas_vendidos">
-					<p>1. Titulo</p>
-					<p>2. Titulo</p>
-					<p>3. Titulo</p>
+					<!-- [AÑADIDO] Mensaje inicial cuando no hay datos aún en el Top 3 -->
+					<p>No hay datos aún</p>
 					<!-- Aquí se mostrará la lista o tabla de productos desde JS -->
 				</div>
 			</div>
@@ -190,6 +194,11 @@
 		  </div>
 		</div>
 	</footer>
-	<script src="codigo.js"></script>
+	<!-- [AÑADIDO] SDK de Supabase necesario para la conexión en app.js -->
+	<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+	<!-- [AÑADIDO] Conexión, consultas y lógica del panel de administrador -->
+	<script src="app.js"></script>
+	<!-- [AÑADIDO] Actualiza el contador del icono del carrito en la barra de navegación -->
+	<script src="carrito.js"></script>
 </body>
 </html>

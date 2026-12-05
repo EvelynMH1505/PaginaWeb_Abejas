@@ -149,6 +149,11 @@ footer {
     margin: 0 auto 25px auto;
 }
 
+/* [AÑADIDO] Limita a 4 tarjetas por fila en la página de Todos los Productos */
+#malla-todos-productos {
+    max-width: 920px;
+}
+
 .producto-card {
     display: flex;
     flex-direction: column;
@@ -1239,5 +1244,8 @@ footer {
 
 .tarjeta-ancha .tarjeta-cuerpo {
     min-height: 130px;
+    /* [AÑADIDO] Acomoda la lista del Top 3 en columna */
+    flex-direction: column;
+    gap: 8px;
 }
 /* FIN ADMIN*/

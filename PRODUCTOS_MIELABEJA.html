@@ -39,86 +39,9 @@
 	<!-- Seccion "TODOS PRODUCTOS" --->
 	<section class="presentacion-productos" id="producto">
         <h2>Todos los Productos</h2>
-        <!-- Fila dos productos-->
-        <div class="productos-malla">
-            <!-- Producto 1 -->
-            <div class="producto-card">
-                <div class="producto-imagen">
-					<img src="./Imagenes/producto1.png">
-                </div>
-                <p class="producto-text"><i>Frasco de miel de 500 ml</i></p>
-                <p class="producto-text">$125 MXN</p>
-                <input type="number" class="cantidad" name="cantidad[]" min="1" value="1" max="10" onkeydown="return false"> <br>
-				<button class="btn-productos" id="boton0" onclick="seleccionar(0)">Añadir</button>
-            </div>
-
-            <!-- Producto 2 -->
-            <div class="producto-card">
-                <div class="producto-imagen">
-					<img src="./Imagenes/producto2.png">
-                </div>
-                <p class="producto-text"><i>Frasco de miel de 1 Litro</i></p>
-                <p class="producto-text">$190 MXN</p>
-                <input type="number" class="cantidad" name="cantidad[]" min="1" value="1" max="10" onkeydown="return false"> <br>
-                <button class="btn-productos" id="boton1" onclick="seleccionar(1)">Añadir</button>
-            </div>
-
-            <!-- Producto 3 -->
-            <div class="producto-card">
-                <div class="producto-imagen">
-					<img src="./Imagenes/producto4.png">
-                </div>
-                <p class="producto-text"><i>Balsamo para labios a base de miel</i></p>
-                <p class="producto-text">$35 MXN</p>
-                <input type="number" class="cantidad" name="cantidad[]" min="1" value="1" max="10" onkeydown="return false"> <br>
-                <button class="btn-productos" id="boton2" onclick="seleccionar(2)">Añadir</button>
-            </div>
-
-            <!-- Producto 4 -->
-            <div class="producto-card">
-                <div class="producto-imagen">
-					<img src="./Imagenes/producto3.png">
-                </div>
-                <p class="producto-text"><i>Frasco de miel de 355 ml</i></p>
-                <p class="producto-text">$70 MXN</p>
-                <input type="number" class="cantidad" name="cantidad[]" min="1" value="1" max="10" onkeydown="return false"> <br>
-                <button class="btn-productos" id="boton3" onclick="seleccionar(3)">Añadir</button>
-            </div>
-        </div>
-        <!-- Fila dos productos-->
-        <div class="productos-malla">
-            <!-- Producto 1 -->
-            <div class="producto-card">
-                <div class="producto-imagen">
-					<img src="./Imagenes/producto5.png">
-                </div>
-                <p class="producto-text"><i>Cera de abeja de 135 g</i></p>
-                <p class="producto-text">$200 MXN</p>
-                <input type="number" class="cantidad" name="cantidad[]" min="1" value="1" max="10" onkeydown="return false"> <br>
-                <button class="btn-productos" id="boton4" onclick="seleccionar(4)">Añadir</button>
-            </div>
-
-            <!-- Producto 2 -->
-            <div class="producto-card">
-                <div class="producto-imagen">
-					<img src="./Imagenes/producto6.png">
-                </div>
-                <p class="producto-text"><i>Jabon artesanal</i></p>
-                <p class="producto-text">$50 MXN</p>
-                <input type="number" class="cantidad" name="cantidad[]" min="1" value="1" max="10" onkeydown="return false"> <br>
-                <button class="btn-productos" id="boton5" onclick="seleccionar(5)">Añadir</button>
-            </div>
-
-            <!-- Producto 3 -->
-            <div class="producto-card">
-                <div class="producto-imagen">
-					<img src="./Imagenes/producto7.png">
-                </div>
-                <p class="producto-text"><i>Kit de cuidado facial</i></p>
-                <p class="producto-text">$240 MXN</p>
-                <input type="number" class="cantidad" name="cantidad[]" min="1" value="1" max="10" onkeydown="return false"> <br>
-                <button class="btn-productos" id="boton6" onclick="seleccionar(6)">Añadir</button>
-            </div><br> 
+        <!-- [AÑADIDO] Contenedor dinámico llenado desde la tabla producto de Supabase -->
+        <div class="productos-malla" id="malla-todos-productos">
+            <p class="producto-text">Cargando productos...</p>
         </div>
         <button class="btn-compra" onclick="comprar()">Comprar</button>
 	</section>
@@ -197,6 +120,9 @@
 		</div>
 	</footer>
 
+    <!-- [AÑADIDO] SDK de Supabase y conexión a la BD antes de cargar los productos -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
     <script src="carrito.js"></script>
     <script src="codigo.js"></script>
 </body>
