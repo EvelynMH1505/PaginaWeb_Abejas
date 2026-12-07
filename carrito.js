@@ -80,7 +80,7 @@ function actualizarResumen() {
     }
 }
 
-// [AÑADIDO] Confirma la compra guardando pedido y detalle_pedido en Supabase
+// Confirma la compra guardando pedido y detalle_pedido en Supabase
 async function finalizarPedido() {
     if (carrito.length === 0) return;
 
@@ -97,7 +97,7 @@ async function finalizarPedido() {
             throw new Error("No se cargó la función crearPedido de app.js.");
         }
 
-        // [AÑADIDO] Resuelve id_producto si algún elemento antiguo en localStorage solo tenía nombre
+        // Resuelve id_producto si algún elemento antiguo en localStorage solo tenía nombre
         let itemsParaBD = carrito;
         if (itemsParaBD.some((item) => !item.id_producto) && typeof cargarProductos === "function") {
             const productosBD = await cargarProductos();
@@ -117,7 +117,7 @@ async function finalizarPedido() {
             cantidad: Number(item.cantidad) > 0 ? Number(item.cantidad) : 1
         }));
 
-        // [AÑADIDO] Inserta en 'pedido' y 'detalle_pedido' (actualiza las vistas de Admin automáticamente)
+        // Inserta en 'pedido' y 'detalle_pedido' (actualiza las vistas de Admin automáticamente)
         const idPedido = await crearPedido(detalles);
 
         alert(`¡Pedido #${idPedido} confirmado por ${textoTotal.textContent}!`);
@@ -135,7 +135,7 @@ async function finalizarPedido() {
     }
 }
 
-// Iniciar al cargar la página (solo si estamos en la página del carrito)
+// Iniciar al cargar la página (solo si esta en la página del carrito)
 if (contenedorTarjetas && desgloseCompra && textoTotal) {
     renderizarPantalla();
 }
@@ -149,7 +149,7 @@ function obtenerCarritoGuardado() {
     }
 }
 
-// Muestra en el icono del carrito la cantidad de productos distintos (sin sumar cantidades)
+// Muestra en el icono del carrito la cantidad de productos distintos
 function actualizarContadorCarrito() {
     const contador = document.getElementById("contador-carrito");
     if (!contador) return;

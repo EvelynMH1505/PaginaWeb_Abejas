@@ -149,7 +149,7 @@ footer {
     margin: 0 auto 25px auto;
 }
 
-/* [AÑADIDO] Limita a 4 tarjetas por fila en la página de Todos los Productos */
+/* Limita a 4 tarjetas por fila en la página de Todos los Productos */
 #malla-todos-productos {
     max-width: 920px;
 }
@@ -175,7 +175,7 @@ footer {
 }
 
 .cantidad {
-    border: 2px solid red;
+    border: 2px;
 	border-color: #903504;
 	border-top-color: #903504;
     padding: 5px 15px;
@@ -193,6 +193,7 @@ footer {
     font-size: 14px;
     cursor: pointer;
     border-radius: 2px;
+    transition: background-color 0.3s;
 }
 
 .btn-productos:hover {
@@ -200,17 +201,19 @@ footer {
 }
 
 .btn-compra {
-    background-color: #903504;
-    color: #ffffff;
+    background-color: #FAB214;
+    color: #903504;
+    font-weight: bold;
     border: none;
     padding: 15px 50px;
     font-size: 16px;
     cursor: pointer;
-    border-radius: 2px;
+    border-radius: 4px;
+    transition: background-color 0.5s;
 }
 
 .btn-compra:hover {
-    background-color: #b24305;
+    background-color: #FDCD5E;
 }
 
 /* FIN ´Productos Destacados */
@@ -418,10 +421,9 @@ footer {
     padding: 45px 20px 65px 20px;
 }
 
-/* Caja destacada de Misión con café fuerte y resalte amarillo */
 .mision-caja {
-    background-color: #401306; /* Café oscuro de fondo */
-    border: 2px solid #e3a92b; /* Borde amarillo de resalte */
+    background-color: #401306; 
+    border: 2px solid #e3a92b; 
     border-top: 6px solid #e3a92b;
     border-radius: 10px;
     padding: 32px 38px;
@@ -436,7 +438,7 @@ footer {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 2.5px;
-    color: #e3a92b; /* Amarillo de resalte */
+    color: #e3a92b; 
     margin-bottom: 14px;
 }
 
@@ -537,15 +539,6 @@ footer {
 .cruelty-bloque .nosotros-texto p {
     color: #000000;
 }
-
-/* Responsivo para celulares y tablets */
-@media (max-width: 768px) {
-    .nosotros-fila,
-    .nosotros-fila.invertida {
-        flex-direction: column;
-        gap: 20px;
-        text-align: center;
-    }
 
     .nosotros-imagen {
         flex: none;
@@ -697,14 +690,6 @@ footer {
     margin: 0;
 }
 
-/* Responsivo para celulares y tablets */
-@media (max-width: 768px) {
-    .nosotros-fila,
-    .nosotros-fila.invertida {
-        flex-direction: column;
-        gap: 20px;
-        text-align: center;
-    }
 
     .nosotros-imagen {
         flex: none;
@@ -757,7 +742,6 @@ footer {
     margin: 0 auto;
 }
 
-/* Caja izquierda (Mapa / Imagen) */
 .medios-contacto-mapa {
     flex: 1;
     min-height: 250px;
@@ -775,7 +759,6 @@ footer {
     display: block;
 }
 
-/* Tarjeta derecha (Café fuerte + resalte amarillo) */
 .medios-contacto-tarjeta {
     flex: 1.1;
     border: 2px solid #e3a92b;
@@ -983,7 +966,7 @@ footer {
 .iconos-contacto {
     width: 34px;
     height: 34px;
-    background-color: #ffffff; /* Resalta los íconos negros sobre fondo oscuro */
+    background-color: #ffffff; 
     border-radius: 50%;
     display: flex;
     justify-content: center;
@@ -1186,7 +1169,6 @@ footer {
 /*FIN  */
 
 /* Inicio ADMIN */
-/* Estilos para la sección Historial / Estadísticas */
 .panel-historial {
     max-width: 1000px;
     margin: 30px auto;
@@ -1244,7 +1226,7 @@ footer {
 
 .tarjeta-ancha .tarjeta-cuerpo {
     min-height: 130px;
-    /* [AÑADIDO] Acomoda la lista del Top 3 en columna */
+    /*Acomoda la lista del Top 3 en columna */
     flex-direction: column;
     gap: 8px;
 }

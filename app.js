@@ -1,15 +1,13 @@
-// 1. Conexión a tu PostgreSQL en Supabase
-// [AÑADIDO] Se usa la URL base del proyecto (sin /rest/v1/) porque createClient la agrega automáticamente
+//Conexión a PostgreSQL en Supabase
 const SUPABASE_URL = "https://sctkzyyxuiigyanrwqfm.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_1NdxE56SDErm5daobWDVDw_W2ltDJDS";
-// [AÑADIDO] Validación para evitar error si aún no se carga el SDK de Supabase
+//Validación para evitar error si aún no se carga el SDK de Supabase
 const db = window.supabase
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   : null;
 
-// 2. Leer productos del catálogo
 async function cargarProductos() {
-  // [AÑADIDO] Validación por si no hay conexión disponible
+  //Validación por si no hay conexión disponible
   if (!db) {
     console.error("No hay conexión con Supabase.");
     return [];
@@ -18,7 +16,6 @@ async function cargarProductos() {
   const { data, error } = await db
     .from("producto")
     .select("*")
-    // [AÑADIDO] Ordenado por id_producto para conservar el orden original del catálogo
     .order("id_producto", { ascending: true });
 
   if (error) {
@@ -26,18 +23,16 @@ async function cargarProductos() {
     return [];
   }
 
-  // [AÑADIDO] Filtra solo productos activos en caso de existir la columna activo
+  // Solo muestra productos activos en caso de existir la columna activo
   return Array.isArray(data) ? data.filter((p) => p.activo !== false) : [];
 }
 
-// 3. Guardar un pedido nuevo (carrito = [{ id_producto: 1, cantidad: 2 }, ...])
 async function crearPedido(carrito, idCliente = null) {
-  // [AÑADIDO] Validación por si no hay conexión disponible
   if (!db) {
     throw new Error("No hay conexión con Supabase.");
   }
 
-  // A) Inserta la cabecera del pedido y obtiene su id_pedido
+  // Inserta el pedido y obtiene su id_pedido
   const { data: pedido, error: errPedido } = await db
     .from("pedido")
     .insert([{ id_cliente: idCliente }])
@@ -46,7 +41,7 @@ async function crearPedido(carrito, idCliente = null) {
 
   if (errPedido) throw errPedido;
 
-  // B) Inserta los renglones (el trigger en PostgreSQL asigna precio_unitario solo)
+  // Inserta los productos
   const renglones = carrito.map((item) => ({
     id_pedido: pedido.id_pedido,
     id_producto: item.id_producto,
@@ -59,9 +54,8 @@ async function crearPedido(carrito, idCliente = null) {
   return pedido.id_pedido;
 }
 
-// 4. Leer tus métricas y Top 3 para el panel de estadísticas
+// Llama los datos para las metricas
 async function cargarDashboard() {
-  // [AÑADIDO] Condicional por si la conexión no está lista aún
   if (!db) {
     return { resumen: null, top3: [] };
   }
@@ -96,11 +90,9 @@ async function cargarDashboard() {
   }
 }
 
-// ============================================================================
-// [AÑADIDO] Panel de estadísticas del administrador (ADMIN_MIELABEJA.html)
-// ============================================================================
+// Panel de estadísticas del administrador
 
-// [AÑADIDO] Busca el primer nombre de columna disponible en el objeto devuelto por la vista de Supabase
+// Busca el primer nombre de columna disponible en el objeto devuelto por la vista de Supabase
 function obtenerValorCampo(registro, posiblesClaves) {
   if (!registro || typeof registro !== "object") return null;
 
@@ -112,7 +104,6 @@ function obtenerValorCampo(registro, posiblesClaves) {
   return null;
 }
 
-// [AÑADIDO] Condicional para precios/ganancias: si no hay datos o es <= 0, muestra $0.00
 function formatearPrecio(valor) {
   const numero = Number(valor);
   if (valor === null || valor === undefined || isNaN(numero) || numero <= 0) {
@@ -120,8 +111,7 @@ function formatearPrecio(valor) {
   }
   return `$${numero.toFixed(2)}`;
 }
-
-// [AÑADIDO] Condicional para cantidad de pedidos: si no hay datos o es <= 0, muestra 0
+ 
 function formatearCantidadPedidos(valor) {
   const numero = Number(valor);
   if (valor === null || valor === undefined || isNaN(numero) || numero <= 0) {
@@ -130,7 +120,7 @@ function formatearCantidadPedidos(valor) {
   return String(Math.trunc(numero));
 }
 
-// [AÑADIDO] Inserta el texto de manera segura dentro de la tarjeta correspondiente
+// Inserta el texto de manera segura dentro de la tarjeta correspondiente
 function asignarTextoTarjeta(idElemento, texto) {
   const contenedor = document.getElementById(idElemento);
   if (!contenedor) return;
@@ -141,14 +131,13 @@ function asignarTextoTarjeta(idElemento, texto) {
   contenedor.appendChild(parrafo);
 }
 
-// [AÑADIDO] Renderiza la tarjeta inferior con el Top 3 de productos más vendidos
+// Renderiza la tarjeta inferior con el Top 3 de productos más vendidos
 function renderizarTop3(top3) {
   const contenedorTop3 = document.getElementById("productos_mas_vendidos");
   if (!contenedorTop3) return;
 
   contenedorTop3.innerHTML = "";
 
-  // [AÑADIDO] Condicional para Top 3: si no hay datos aún, muestra el mensaje indicado
   if (!Array.isArray(top3) || top3.length === 0) {
     const mensajeVacio = document.createElement("p");
     mensajeVacio.textContent = "No hay datos aún...";
@@ -181,13 +170,13 @@ function renderizarTop3(top3) {
   });
 }
 
-// [AÑADIDO] Carga las métricas desde Supabase y las muestra en las tarjetas del admin
+// Carga las métricas desde Supabase y las muestra en las tarjetas del admin
 async function mostrarEstadisticasAdmin() {
   const datos = await cargarDashboard();
   const resumen = datos ? datos.resumen : null;
   const top3 = datos && Array.isArray(datos.top3) ? datos.top3 : [];
 
-  // [AÑADIDO] Fila 1: Ganancias y cantidad de pedidos del mes actual
+  // Fila 1: Ganancias y cantidad de pedidos del mes actual
   const gananciasMesActual = obtenerValorCampo(resumen, [
     "ganancias_mes_actual",
     "ventas_mes_actual",
@@ -204,7 +193,7 @@ async function mostrarEstadisticasAdmin() {
   asignarTextoTarjeta("ganancias_mes_actual", formatearPrecio(gananciasMesActual));
   asignarTextoTarjeta("pedidos_mes_actual", formatearCantidadPedidos(pedidosMesActual));
 
-  // [AÑADIDO] Fila 2: Ganancias y cantidad de pedidos del mes anterior
+  // Fila 2: Ganancias y cantidad de pedidos del mes anterior
   const gananciasMesAnterior = obtenerValorCampo(resumen, [
     "ganancias_mes_anterior",
     "ventas_mes_anterior",
@@ -220,7 +209,7 @@ async function mostrarEstadisticasAdmin() {
   asignarTextoTarjeta("ganancias_mes_anterior_1", formatearPrecio(gananciasMesAnterior));
   asignarTextoTarjeta("ganancias_anio_actual_1", formatearCantidadPedidos(pedidosMesAnterior));
 
-  // [AÑADIDO] Fila 3: Ganancias y cantidad de pedidos del año actual
+  // Fila 3: Ganancias y cantidad de pedidos del año actual
   const gananciasAnioActual = obtenerValorCampo(resumen, [
     "ganancias_anio_actual",
     "ventas_anio_actual",
@@ -236,11 +225,11 @@ async function mostrarEstadisticasAdmin() {
   asignarTextoTarjeta("ganancias_mes_anterior_2", formatearPrecio(gananciasAnioActual));
   asignarTextoTarjeta("ganancias_anio_actual_2", formatearCantidadPedidos(pedidosAnioActual));
 
-  // [AÑADIDO] Fila 4: Top 3 de productos más vendidos
+  // Fila 4: Top 3 de productos más vendidos
   renderizarTop3(top3);
 }
 
-// [AÑADIDO] Ejecutar solo si estamos en la página de administrador
+// Ejecutar solo si estamos en la página de administrador
 document.addEventListener("DOMContentLoaded", () => {
   if (document.getElementById("ganancias_mes_actual")) {
     mostrarEstadisticasAdmin();

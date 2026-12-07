@@ -23,23 +23,13 @@
             <a href="index.html"> <img src="./Imagenes/Logo2_DonAbeja.png" alt="Don Abeja" class="logo"> </a>
         </div>
 		<div class="nav-sec">
-			<a href="index.html" class="btn-nav">INICIO</a>
-            <a href="PRODUCTOS_MIELABEJA.html" class="btn-nav">PRODUCTOS</a>
-            <a href="NOSOTROS_MIELABEJA.html" class="btn-nav">NOSOTROS</a>
-            <a href="CONTACTO_MIELABEJA.html" class="btn-nav">CONTACTO</a>
+			<a href="index.html" class="btn-nav">PAGINA PRINCIPAL</a>
 		</div> 
-		<div class="logo-box carrito-contenedor">
-            <a href="COMPRA_MIELABEJA.html">
-                <img src="./Imagenes/carretilla.png" alt="carro" class="logo">
-                <!-- [AÑADIDO] Contador de productos en el icono del carrito -->
-                <span id="contador-carrito" class="carrito-contador">0</span>
-            </a>
-        </div>
 	</nav>
 	
 	<!-- Seccion "Historial" --->
 	<section class="panel-historial" id="historial">
-		<h3>Seguimiento</h3><br><br>
+		<h3>HISTORIAL DE VENTAS</h3><br><br>
 		<div class="contenedor-tarjetas">
 			<!-- Fila 1 -->
 			<div class="tarjeta-estadistica">
@@ -56,7 +46,6 @@
 					<h3>Cantidad de pedidos realizados en el mes</h3>
 				</div>
 				<div class="tarjeta-cuerpo" id="pedidos_mes_actual">
-					<!-- [AÑADIDO] Valor inicial en 0 cuando no hay datos -->
 					<p>0</p>
 					<!-- Aquí se mostrará el dato desde JS -->
 				</div>
@@ -78,7 +67,6 @@
 					<h3>Cantidad de pedidos del mes anterior</h3>
 				</div>
 				<div class="tarjeta-cuerpo" id="ganancias_anio_actual_1">
-					<!-- [AÑADIDO] Valor inicial en 0 para cantidad de pedidos cuando no hay datos -->
 					<p>0</p>
 					<!-- Aquí se mostrará el dato desde JS -->
 				</div>
@@ -100,7 +88,6 @@
 					<h3>Cantidad de pedidos del año hasta el momento</h3>
 				</div>
 				<div class="tarjeta-cuerpo" id="ganancias_anio_actual_2">
-					<!-- [AÑADIDO] Valor inicial en 0 para cantidad de pedidos cuando no hay datos -->
 					<p>0</p>
 					<!-- Aquí se mostrará el dato desde JS -->
 				</div>
@@ -112,7 +99,6 @@
 					<h3>Productos mas vendidos</h3>
 				</div>
 				<div class="tarjeta-cuerpo" id="productos_mas_vendidos">
-					<!-- [AÑADIDO] Mensaje inicial cuando no hay datos aún en el Top 3 -->
 					<p>No hay datos aún</p>
 					<!-- Aquí se mostrará la lista o tabla de productos desde JS -->
 				</div>
@@ -194,11 +180,8 @@
 		  </div>
 		</div>
 	</footer>
-	<!-- [AÑADIDO] SDK de Supabase necesario para la conexión en app.js -->
+	<!-- SDK de Supabase necesario para la conexión -->
 	<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-	<!-- [AÑADIDO] Conexión, consultas y lógica del panel de administrador -->
 	<script src="app.js"></script>
-	<!-- [AÑADIDO] Actualiza el contador del icono del carrito en la barra de navegación -->
-	<script src="carrito.js"></script>
 </body>
 </html>
