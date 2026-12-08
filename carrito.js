@@ -118,7 +118,7 @@ async function finalizarPedido() {
         // Inserta en 'pedido' y 'detalle_pedido'
         const idPedido = await crearPedido(detalles);
 
-        alert(`¡Pedido #${idPedido} confirmado por ${textoTotal.textContent}!`);
+        alert(`¡Pedido confirmado por ${textoTotal.textContent}!`);
         localStorage.removeItem("carritoDonAbeja");
         carrito = [];
         renderizarPantalla();
