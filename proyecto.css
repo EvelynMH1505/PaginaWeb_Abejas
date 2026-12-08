@@ -1231,3 +1231,355 @@ footer {
     gap: 8px;
 }
 /* FIN ADMIN*/
+
+/* DISEÑO RESPONSIVO PARA CELULARES */
+
+/* Evita scroll horizontal y ajusta las fotos dentro de su caja */
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+.producto-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    /* Barra de navegación: logo izquierda, carrito derecha y enlaces debajo */
+    .navbar {
+        flex-wrap: wrap;
+        padding: 8px 12px;
+        gap: 8px;
+    }
+
+    .navbar .logo-box:first-child {
+        order: 1;
+    }
+
+    .navbar .carrito-contenedor {
+        order: 2;
+        width: 44px;
+        height: 40px;
+    }
+
+    .logo {
+        width: 44px;
+        height: 40px;
+    }
+
+    .nav-sec {
+        order: 3;
+        width: 100%;
+        margin: 0;
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .btn-nav {
+        padding: 8px 10px;
+        font-size: 12px;
+        min-height: 38px;
+        flex: 1 1 auto;
+    }
+
+    /* Banner superior más compacto en móvil */
+    .banner-principal {
+        height: 95px;
+    }
+
+    /* Secciones de productos (Inicio y Todos los Productos) */
+    .presentacion-productos {
+        padding: 24px 12px;
+    }
+
+    .productos-malla {
+        gap: 14px;
+    }
+
+    .btn-compra {
+        width: 100%;
+        max-width: 320px;
+        padding: 14px 20px;
+        min-height: 46px;
+    }
+
+    /* Sección "Tipos de productos" en Inicio */
+    .nosotros-contenedor {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .nosotros-text {
+        font-size: 16px;
+        padding-top: 0;
+    }
+
+    /* Sección "Sobre Nosotros" con imagen de fondo en Inicio*/
+    .sobreNosotros {
+        height: auto;
+        min-height: 320px;
+        padding: 0;
+    }
+
+    .sobreNosotros-foto {
+        position: relative;
+        min-height: 320px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 28px 16px;
+    }
+
+    .sobreNosotros-foto img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+    }
+
+    .sobreNosotros-superpuesto {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: 100%;
+        gap: 14px;
+        z-index: 1;
+    }
+
+    .sobreNosotros-textoEncima {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .sobreNosotros-boton {
+        min-height: 42px;
+        padding: 10px 24px;
+    }
+
+    /* Preguntas frecuentes */
+    .pregunta-seccion {
+        padding: 28px 14px 40px 14px;
+    }
+
+    .pregunta-seccion h2 {
+        font-size: 19px;
+        margin-bottom: 20px;
+    }
+
+    .pregunta-titulo {
+        padding: 14px 15px;
+        font-size: 14px;
+    }
+
+    .pregunta-text {
+        padding: 14px 15px;
+        font-size: 13.5px;
+    }
+
+    /* Página Nosotros */
+    .nosotros-seccion {
+        padding: 28px 14px 42px 14px;
+    }
+
+    .mision-caja {
+        padding: 22px 18px;
+        margin-bottom: 30px;
+    }
+
+    .mision-caja p {
+        font-size: 15px;
+    }
+
+    .nosotros-fila,
+    .nosotros-fila.invertida {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nosotros-imagen {
+        flex: none;
+        width: 100%;
+        max-width: 100%;
+        height: 200px;
+    }
+
+    .nosotros-sello {
+        flex: none;
+        width: 120px;
+        height: 120px;
+    }
+
+    /* Página Contacto */
+    .medios-contacto-seccion {
+        padding: 24px 14px 40px 14px;
+    }
+
+    .medios-contacto-tarjeta {
+        padding: 20px 16px;
+        gap: 16px;
+    }
+
+    .medios-contacto-dato a,
+    .medios-contacto-dato p {
+        font-size: 14px;
+        word-break: break-word;
+    }
+
+    /* Página Carrito / Compra */
+    .contenedor-principal {
+        padding: 0 14px;
+        gap: 22px;
+    }
+
+    .panel-resumen {
+        padding: 22px 18px;
+        min-height: auto;
+    }
+
+    .panel-resumen h2 {
+        margin-bottom: 18px;
+    }
+
+    .linea-divisoria {
+        width: 100%;
+        margin: 18px 0;
+    }
+
+    /* Pasa de 2 columnas a 1 columna en móvil */
+    .panel-historial {
+        margin: 20px auto;
+        padding: 0 14px;
+    }
+
+    .contenedor-tarjetas {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .tarjeta-encabezado h3 {
+        font-size: 15px;
+    }
+
+    .tarjeta-cuerpo {
+        padding: 18px 14px;
+        min-height: 60px;
+        font-size: 15px;
+    }
+
+    /* Pie de página: apila los 3 bloques verticalmente */
+    footer {
+        flex-direction: column;
+        padding: 18px 14px;
+        gap: 8px;
+    }
+
+    .piePagina {
+        width: 100%;
+        padding: 12px 8px;
+    }
+
+    .contacto-info {
+        text-align: center;
+        width: 100%;
+    }
+
+    .contacto-info h3 {
+        text-align: center;
+    }
+
+    .contacto-fila {
+        justify-content: flex-start;
+        text-align: left;
+        max-width: 340px;
+        margin: 0 auto 14px auto;
+    }
+
+    .contacto-info p,
+    .contacto-info a {
+        word-break: break-word;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn-nav {
+        font-size: 11px;
+        padding: 7px 6px;
+    }
+
+    /* Muestra 2 productos por fila en celular con controles cómodos al tacto */
+    .producto-card {
+        width: calc(50% - 8px);
+        min-width: 140px;
+    }
+
+    .producto-imagen {
+        width: 125px;
+        height: 125px;
+    }
+
+    .producto-text {
+        font-size: 13px;
+    }
+
+    .cantidad {
+        width: 76px;
+        min-height: 38px;
+        font-size: 16px; 
+        text-align: center;
+        padding: 4px 8px;
+    }
+
+    .btn-productos {
+        width: 100%;
+        max-width: 160px;
+        min-height: 40px;
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    /* Tarjetas del carrito más compactas en móvil */
+    .tarjeta-producto {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .imagen-placeholder {
+        width: 82px;
+        height: 82px;
+    }
+
+    .info-producto {
+        padding: 0 6px;
+        gap: 8px;
+    }
+
+    .info-producto h3 {
+        font-size: 0.95rem;
+    }
+
+    .control-cantidad {
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 0.85rem;
+    }
+
+    .acciones-resumen {
+        flex-direction: column;
+        margin-top: 22px;
+    }
+
+    .btn-volver,
+    .btn-confirmar {
+        min-height: 44px;
+        font-size: 15px;
+    }
+}
+
+/* FIN DISEÑO RESPONSIVO */

@@ -141,7 +141,7 @@ function comprar() {
     }
 }
 
-// Restaura el estado visual de los botones y cantidades según localStorage
+// Restaura el estado visual de los botones y cantidades
 function restaurarEstadoCarrito() {
     let carritoGuardado = JSON.parse(localStorage.getItem("carritoDonAbeja")) || [];
 
