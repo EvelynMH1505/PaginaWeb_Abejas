@@ -60,7 +60,7 @@ async function cargarDashboard() {
     return { resumen: null, top3: [] };
   }
 
-  // [AÑADIDO] try/catch y maybeSingle() para manejar vistas vacías o errores de red sin romper la página
+  // Maneja vistas vacías o errores de red sin romper la página
   try {
     const { data: resumen, error: errResumen } = await db
       .from("v_resumen_dashboard")
@@ -92,7 +92,6 @@ async function cargarDashboard() {
 
 // Panel de estadísticas del administrador
 
-// Busca el primer nombre de columna disponible en el objeto devuelto por la vista de Supabase
 function obtenerValorCampo(registro, posiblesClaves) {
   if (!registro || typeof registro !== "object") return null;
 

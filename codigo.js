@@ -1,9 +1,8 @@
-// [AÑADIDO] Catálogo cargado dinámicamente desde Supabase (reemplaza arreglos fijos)
+// Catálogo cargado dinámicamente desde Supabase
 let catalogoProductos = [];
-// [AÑADIDO] Mapa de selección por id_producto: { [id_producto]: true | false }
+// Mapa de selección por id_producto: { [id_producto]: true | false }
 let seleccionados = {};
 
-// [AÑADIDO] Aplica el estilo visual del botón según si está añadido o no
 function actualizarEstiloBoton(boton, estaSeleccionado) {
     if (!boton) return;
 
@@ -22,7 +21,6 @@ function actualizarEstiloBoton(boton, estaSeleccionado) {
     }
 }
 
-// [AÑADIDO] Construye una tarjeta de producto usando los datos reales de la BD
 function crearTarjetaProducto(producto, conInputCantidad) {
     const tarjeta = document.createElement("div");
     tarjeta.classList.add("producto-card");
@@ -81,12 +79,12 @@ function crearTarjetaProducto(producto, conInputCantidad) {
     return tarjeta;
 }
 
-//Guarda en localStorage los productos marcados en tiempo real
+//Guarda en localStorage los productos marcados 
 function sincronizarCarrito() {
     let carritoPrevio = JSON.parse(localStorage.getItem("carritoDonAbeja")) || [];
     let carrito = [];
 
-    // [AÑADIDO] Recorre el catálogo real de Supabase en lugar de índices fijos
+    // Recorre el catálogo real de Supabase 
     catalogoProductos.forEach((producto) => {
         if (seleccionados[producto.id_producto] === true) {
             let input = document.getElementById("cantidad-" + producto.id_producto);
@@ -94,11 +92,11 @@ function sincronizarCarrito() {
                 (item) => item.id_producto === producto.id_producto || item.nombre === producto.nombre
             );
             let cantBase = input ? Number(input.value) : (previo ? Number(previo.cantidad) : 1);
-            // Si la cantidad en 0 al dar clic en añadir, asumimos 1 por defecto
+            // Si la cantidad en 0 al dar clic en añadir, se asume 1 por defecto
             let cant = cantBase > 0 ? cantBase : 1;
 
             carrito.push({
-                id_producto: producto.id_producto, // [AÑADIDO] Necesario para detalle_pedido en Supabase
+                id_producto: producto.id_producto, // Necesario para detalle_pedido en Supabase
                 nombre: producto.nombre,
                 precio: Number(producto.precio),
                 cantidad: cant,
@@ -113,7 +111,7 @@ function sincronizarCarrito() {
     }
 }
 
-// Función de selección de productos (Ahora guarda en el carrito al instante usando id_producto)
+// Función de selección de productos (guarda en el carrito al instante usando id_producto)
 function seleccionar(idProducto) {
     seleccionados[idProducto] = !seleccionados[idProducto];
     let boton = document.getElementById("boton-" + idProducto);
@@ -129,11 +127,9 @@ function seleccionar(idProducto) {
         actualizarEstiloBoton(boton, false);
     }
 
-    // Actualiza el carrito inmediatamente después de cambiar el estado del botón
     sincronizarCarrito();
 }
 
-// Función para ir a la pantalla de compra (ahora solo verifica y redirige)
 function comprar() {
     sincronizarCarrito(); // Asegura que se tomen los últimos cambios en los inputs de cantidad
     let carrito = JSON.parse(localStorage.getItem("carritoDonAbeja")) || [];
@@ -145,7 +141,7 @@ function comprar() {
     }
 }
 
-// [AÑADIDO] Restaura el estado visual de los botones y cantidades según localStorage
+// Restaura el estado visual de los botones y cantidades según localStorage
 function restaurarEstadoCarrito() {
     let carritoGuardado = JSON.parse(localStorage.getItem("carritoDonAbeja")) || [];
 
@@ -166,7 +162,7 @@ function restaurarEstadoCarrito() {
     });
 }
 
-// [AÑADIDO] Consulta Supabase y despliega los productos en index.html y PRODUCTOS_MIELABEJA.html
+// Consulta Supabase y despliega los productos
 async function inicializarCatalogo() {
     const mallaDestacados = document.getElementById("malla-productos-destacados");
     const mallaTodos = document.getElementById("malla-todos-productos");
@@ -187,7 +183,7 @@ async function inicializarCatalogo() {
 
     if (mallaDestacados) {
         mallaDestacados.innerHTML = "";
-        // [AÑADIDO] En index.html se muestran los primeros 5 productos como destacados
+        // En index.html se muestran los primeros 5 productos como destacados
         catalogoProductos.slice(0, 5).forEach((producto) => {
             mallaDestacados.appendChild(crearTarjetaProducto(producto, false));
         });
@@ -195,7 +191,7 @@ async function inicializarCatalogo() {
 
     if (mallaTodos) {
         mallaTodos.innerHTML = "";
-        // [AÑADIDO] En PRODUCTOS_MIELABEJA.html se muestran todos los productos con input de cantidad
+        // En PRODUCTOS se muestran todos los productos con un input de cantidad
         catalogoProductos.forEach((producto) => {
             mallaTodos.appendChild(crearTarjetaProducto(producto, true));
         });

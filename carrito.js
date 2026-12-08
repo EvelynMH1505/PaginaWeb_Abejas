@@ -1,11 +1,10 @@
-// Recuperar los productos guardados desde la pantalla anterior
+// Recupera los productos guardados desde la pantalla anterior
 let carrito = JSON.parse(localStorage.getItem("carritoDonAbeja")) || [];
 
 const contenedorTarjetas = document.getElementById("contenedor-tarjetas");
 const desgloseCompra = document.getElementById("desglose-compra");
 const textoTotal = document.getElementById("costo-total");
 
-// Dibuja las tarjetas de la izquierda y llama al cálculo inicial
 function renderizarPantalla() {
     if (!contenedorTarjetas || !desgloseCompra || !textoTotal) return;
 
@@ -60,7 +59,6 @@ function cambiarCantidad(index, nuevaCantidad) {
     actualizarResumen();
 }
 
-// Recalcula las líneas del panel derecho y el Costo Total
 function actualizarResumen() {
     desgloseCompra.innerHTML = "";
     let totalGeneral = 0;
@@ -117,7 +115,7 @@ async function finalizarPedido() {
             cantidad: Number(item.cantidad) > 0 ? Number(item.cantidad) : 1
         }));
 
-        // Inserta en 'pedido' y 'detalle_pedido' (actualiza las vistas de Admin automáticamente)
+        // Inserta en 'pedido' y 'detalle_pedido'
         const idPedido = await crearPedido(detalles);
 
         alert(`¡Pedido #${idPedido} confirmado por ${textoTotal.textContent}!`);
@@ -135,7 +133,7 @@ async function finalizarPedido() {
     }
 }
 
-// Iniciar al cargar la página (solo si esta en la página del carrito)
+// Iniciar al cargar la página
 if (contenedorTarjetas && desgloseCompra && textoTotal) {
     renderizarPantalla();
 }
